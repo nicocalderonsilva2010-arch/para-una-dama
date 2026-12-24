@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#21070e">
+  <meta name="description" content="Una carta especial para mi niña">
+  <title>Para mi niña · Una carta especial</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="is-loading">
+  <div class="welcome-loader" id="welcome-loader" role="status" aria-live="polite">
+    <div class="welcome-loader-content">
+      <p>Me alegra que estés aquí</p>
+      <strong>Hola, mi niña</strong>
+      <div class="welcome-loader-track" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+
+  <div class="ambient" aria-hidden="true">
+    <div class="ambient-glow ambient-glow-one"></div>
+    <div class="ambient-glow ambient-glow-two"></div>
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <header class="topbar" aria-label="Sección actual">
+    <div class="section-marker" id="section-marker" aria-live="polite">Inicio</div>
+  </header>
+
+  <button class="reading-mode-button" id="reading-mode-toggle" type="button" aria-label="Activar modo de lectura" aria-pressed="false" aria-disabled="true" data-gift-locked disabled>
+    <span aria-hidden="true">◐</span>
+  </button>
+
+  <nav class="panel-nav is-locked" id="panel-nav" aria-label="Paneles de la carta">
+    <button class="panel-nav-item active" type="button" data-panel-target="inicio" aria-current="page" aria-disabled="true" data-gift-locked disabled><span aria-hidden="true">⌂</span><small>Inicio</small></button>
+    <button class="panel-nav-item" type="button" data-panel-target="carta" aria-disabled="true" data-gift-locked disabled><span aria-hidden="true">✉</span><small>Carta</small></button>
+    <button class="panel-nav-item" type="button" data-panel-target="recuerdos" aria-disabled="true" data-gift-locked disabled><span aria-hidden="true">✧</span><small>Detalles</small></button>
+    <button class="panel-nav-item" type="button" data-panel-target="musica" aria-disabled="true" data-gift-locked disabled><span aria-hidden="true">♫</span><small>Música</small></button>
+    <button class="panel-nav-item" type="button" data-panel-target="mascota" aria-disabled="true" data-gift-locked disabled><img src="assets/pets/mascota.png" alt=""><small>Mascota</small></button>
+    <button class="panel-nav-item" type="button" data-panel-target="comienzo" aria-disabled="true" data-gift-locked disabled><span aria-hidden="true">✦</span><small>Futuro</small></button>
+    <button class="panel-nav-item" type="button" data-panel-target="final" aria-disabled="true" data-gift-locked disabled><span aria-hidden="true">❀</span><small>Final</small></button>
+  </nav>
+
+  <main>
+    <div class="page-panel active" id="panel-inicio" data-panel="inicio">
+    <section class="intro-screen" id="intro" aria-label="Introducción">
+      <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="intro-stars">
+        <button class="secret-star" type="button" aria-label="Descubrir un secreto" aria-disabled="true" data-gift-locked disabled>✦</button>
+      </div>
+      <div class="intro-copy reveal">
+        <h1>Mi niña</h1>
+      </div>
+
+      <div class="gift-stage" id="gift-stage">
+        <div class="crystal-heart intro-heart" aria-hidden="true">
+          <span class="heart-core"></span>
+        </div>
+        <div class="envelope" id="envelope" aria-hidden="true">
+          <div class="envelope-back"></div>
+          <div class="letter-peek"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal"><span>♥</span></div>
+        </div>
+        <button class="primary-button" id="open-letter" type="button">
+          <span>Abrir mi regalo</span>
+          <span class="button-shine" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
+    </div>
+
+    <div class="page-panel" id="panel-carta" data-panel="carta" hidden>
+    <article class="letter" id="letter">
+      <header class="letter-header section reveal" data-section="Carta">
+        <p class="eyebrow">Quería decirte esto</p>
+        <h2>Para ti, con cariño</h2>
+        <div class="luminous-divider"></div>
+      </header>
+
+      <nav class="letter-guide reveal" aria-label="Partes de la carta">
+        <div class="letter-guide-top"><span id="letter-guide-label">Unas palabras para ti</span><span id="letter-guide-count">01 / 06</span></div>
+        <div class="letter-progress-track" aria-hidden="true"><span id="letter-progress-fill"></span></div>
+        <div class="letter-chapter-links">
+          <button type="button" data-letter-target="letter-opening" aria-current="location">Inicio</button>
+          <button type="button" data-letter-target="letter-apology">Perdón</button>
+          <button type="button" data-letter-target="letter-thanks">Gracias</button>
+          <button type="button" data-letter-target="letter-wishes">Lo que quiero</button>
+          <button type="button" data-letter-target="letter-promise">Mi promesa</button>
+          <button type="button" data-letter-target="letter-closing">Cierre</button>
+        </div>
+      </nav>
+
+      <section class="letter-section section" id="letter-opening" data-section="Para ti">
+        <p class="drop-cap reveal">Hola, mi niña. He estado pensando en cómo decirte esto y prefiero hacerlo sencillo, desde el corazón.</p>
+      </section>
+
+      <section class="letter-section section" id="letter-apology" data-section="Perdóname">
+        <p class="reveal">Quiero pedirte perdón por cómo me fui y por el daño que eso te causó. Entiendo que pude hacerte sentir que ya no me importabas. No estuvo bien, y no quiero buscar excusas: lo siento de verdad.</p>
+        <p class="reveal">Sé que decirlo no cambia lo que pasó. Solo quería reconocerlo y agradecerte que hayas aceptado volver a hablar conmigo.</p>
+      </section>
+
+      <section class="letter-section section" id="letter-thanks" data-section="Gracias">
+        <p class="reveal">Me alegra que estemos hablando otra vez. Gracias por darme ese espacio; lo valoro mucho y no quiero darlo por sentado.</p>
+        <p class="reveal">Te quiero mucho. No te lo digo esperando una respuesta ni para que sientas que tienes que hacer algo con eso. Solo quería que lo supieras.</p>
+      </section>
+
+      <section class="letter-section section" id="letter-wishes" data-section="Lo que quiero">
+        <p class="reveal">Me gustaría que, con tiempo, podamos volver a compartir cosas simples: hablar un rato, reírnos de alguna bobada y saber cómo nos fue en el día. También quiero escucharte mejor y respetar lo que necesites.</p>
+        <p class="reveal">No espero que olvides lo que pasó ni que confíes en mí de un día para otro. Si puedo recuperar un poco de tu confianza, quiero hacerlo con hechos y con paciencia.</p>
+      </section>
+
+      <section class="letter-section section" id="letter-promise" data-section="Mi promesa">
+        <p class="eyebrow">Mi promesa</p>
+        <p class="reveal">En nombre de tu papá, que está en el cielo, y de la promesa que le hice a Dios, quiero que sepas que mientras yo viva voy a cuidarte y protegerte en todo lo que esté a mi alcance. Aunque no tuve la oportunidad de conocer a tu papá, hice esa promesa con todo mi corazón. Y cuidarte también significa respetarte, escucharte y estar presente de la manera que te haga bien.</p>
+      </section>
+
+      <section class="letter-section section" id="letter-closing" data-section="Siempre">
+        <p class="reveal">Te extrañé, y me da gusto poder volver a compartir un poquito contigo. Quiero ir paso a paso y que esto se sienta bien para los dos.</p>
+        <p class="reveal">Gracias por leerme y por dejar abierta esta conversación. Espero que vengan buenos momentos, sin apuros y a nuestra manera.</p>
+        <p class="letter-signoff reveal"><strong>Te amo mucho. Perdón por haberte lastimado y gracias por esta oportunidad.</strong> ❤️</p>
+        <button class="flower-secret reveal" id="flower-secret" type="button" aria-label="Descubrir una flor secreta">
+          <span class="flower" aria-hidden="true">✿</span>
+        </button>
+        <div class="letter-reaction reveal">
+          <p>Si quieres, cuéntame qué te dejó esta carta</p>
+          <div class="letter-reaction-options" role="group" aria-label="Elige una reacción">
+            <button type="button" data-reaction="Me hizo sonreír">Me hizo sonreír</button>
+            <button type="button" data-reaction="Me llegó al corazón">Me llegó al corazón</button>
+            <button type="button" data-reaction="Quiero hablarlo contigo">Quiero hablarlo contigo</button>
+          </div>
+          <p class="letter-reaction-response" id="letter-reaction-response" aria-live="polite"></p>
+        </div>
+      </section>
+    </article>
+    </div>
+
+    <div class="page-panel" id="panel-recuerdos" data-panel="recuerdos" hidden>
+    <section class="chapter story-section section" id="our-story" data-section="Nuestra historia">
+      <div class="chapter-header reveal">
+        <p class="eyebrow">Desde el 4 de mayo</p>
+        <h2>Volvimos a hablar</h2>
+      </div>
+      <div class="story-card reveal">
+        <p class="story-caption">Me alegra que me hayas dado otra oportunidad.</p>
+      </div>
+      <div class="day-counter reveal" aria-live="off">
+        <p class="counter-date"><span aria-hidden="true">✧</span> DESDE EL 4 DE MAYO DE 2026</p>
+        <div class="counter-units">
+          <div><strong id="counter-days">0</strong><span>DÍAS</span></div>
+          <div><strong id="counter-hours">00</strong><span>HORAS</span></div>
+          <div><strong id="counter-minutes">00</strong><span>MINUTOS</span></div>
+        </div>
+        <p class="counter-caption">desde que nos conocimos</p>
+      </div>
+      <blockquote class="gratitude-note reveal">
+        <span aria-hidden="true">✧</span>
+        <p>Le doy gracias a Dios porque ese sueño que tuve se cumplió: volver a hablar contigo.</p>
+      </blockquote>
+    </section>
+
+    <section class="chapter section" id="qualities" data-section="Lo que veo en ti">
+      <header class="chapter-header reveal">
+        <h2>Cosas que me gustan de ti</h2>
+        <p class="section-intro">Toca una tarjeta y mira.</p>
+      </header>
+      <div class="quality-grid">
+        <button class="glass-card reveal" type="button" aria-expanded="false" data-description="Siempre me gusta cómo piensas.">
+          <span class="card-number">01</span><h3>Tu inteligencia</h3><span class="card-hint">Toca para ver</span><p class="card-description"></p>
+        </button>
+        <button class="glass-card reveal" type="button" aria-expanded="false" data-description="Tienes un lado muy noble.">
+          <span class="card-number">02</span><h3>Tu bondad</h3><span class="card-hint">Toca para ver</span><p class="card-description"></p>
+        </button>
+        <button class="glass-card reveal" type="button" aria-expanded="false" data-description="Me gusta escucharte.">
+          <span class="card-number">03</span><h3>Tu manera de hablar</h3><span class="card-hint">Toca para ver</span><p class="card-description"></p>
+        </button>
+        <button class="glass-card reveal" type="button" aria-expanded="false" data-description="Tu sonrisa me alegra el día.">
+          <span class="card-number">04</span><h3>Tu sonrisa</h3><span class="card-hint">Toca para ver</span><p class="card-description"></p>
+        </button>
+        <button class="glass-card reveal" type="button" aria-expanded="false" data-description="Tus ocurrencias me hacen reír.">
+          <span class="card-number">05</span><h3>Tus ocurrencias</h3><span class="card-hint">Toca para ver</span><p class="card-description"></p>
+        </button>
+        <button class="glass-card reveal" type="button" aria-expanded="false" data-description="Tu carácter es muy tuyo, y eso me gusta.">
+          <span class="card-number">06</span><h3>Tu carácter</h3><span class="card-hint">Toca para ver</span><p class="card-description"></p>
+        </button>
+        <button class="glass-card reveal" type="button" aria-expanded="false" data-description="Sí, tienes unos ojitos muy bonitos.">
+          <span class="card-number">07</span><h3>Tus ojitos bonitos</h3><span class="card-hint">Toca para ver</span><p class="card-description"></p>
+        </button>
+        <button class="glass-card reveal" type="button" aria-expanded="false" data-description="Contigo, hasta lo sencillo se disfruta.">
+          <span class="card-number">08</span><h3>Haces especiales los momentos sencillos</h3><span class="card-hint">Toca para ver</span><p class="card-description"></p>
+        </button>
+      </div>
+    </section>
+
+    <section class="chapter photo-section section" id="photos" data-section="Fotos">
+      <header class="chapter-header reveal">
+        <h2>Mis fotos y las tuyas</h2>
+        <p class="section-intro">Las dos primeras son mías; las otras dos, tuyas.</p>
+      </header>
+      <div class="photo-grid">
+        <figure class="photo-slot has-photo reveal" data-owner="Mías" data-number="01">
+          <img src="assets/photos/1.jpg" alt="Foto mía, primera imagen" loading="lazy" decoding="async">
+          <figcaption><span>Mías</span><small>01</small></figcaption>
+        </figure>
+        <figure class="photo-slot has-photo reveal" data-owner="Mías" data-number="02">
+          <img src="assets/photos/2.jpg" alt="Foto mía, segunda imagen" loading="lazy" decoding="async">
+          <figcaption><span>Mías</span><small>02</small></figcaption>
+        </figure>
+        <figure class="photo-slot has-photo reveal" data-owner="Mi niña" data-number="01">
+          <img src="assets/photos/3.jpg" alt="Foto de mi niña, primera imagen" loading="lazy" decoding="async">
+          <figcaption><span>Mi niña</span><small>01</small></figcaption>
+        </figure>
+        <figure class="photo-slot has-photo reveal" data-owner="Mi niña" data-number="02">
+          <img src="assets/photos/4.jpg" alt="Foto de mi niña, segunda imagen" loading="lazy" decoding="async">
+          <figcaption><span>Mi niña</span><small>02</small></figcaption>
+        </figure>
+      </div>
+      <div class="photo-actions reveal">
+        <label class="glass-button photo-picker-button" for="photo-picker">Cambiar fotos</label>
+        <input id="photo-picker" class="sr-only" type="file" accept="image/*" multiple>
+        <p>Si eliges otras fotos, solo cambiarán la vista en este navegador.</p>
+      </div>
+    </section>
+
+    <section class="chapter gallery-section section" id="memories" data-section="Pequeñas cosas">
+      <header class="chapter-header reveal">
+        <h2>Pequeñas cosas que amo de ti</h2>
+      </header>
+      <div class="memory-rail" tabindex="0" aria-label="Galería de frases">
+        <article class="memory-card reveal"><span>01</span><p>Tu forma de hablar.</p></article>
+        <article class="memory-card reveal"><span>02</span><p>Tus ocurrencias.</p></article>
+        <article class="memory-card reveal"><span>03</span><p>Tu sonrisa.</p></article>
+        <article class="memory-card reveal"><span>04</span><p>Tus ojitos bonitos.</p></article>
+        <article class="memory-card reveal"><span>05</span><p>Reírnos de cualquier bobada.</p></article>
+      </div>
+    </section>
+    </div>
+
+    <div class="page-panel" id="panel-musica" data-panel="musica" hidden>
+    <section class="chapter music-section section" id="music" data-section="Música">
+      <header class="chapter-header reveal">
+        <h2>Canciones que me hacen acordar de ti</h2>
+        <p class="section-intro">La música de la carta y algunas canciones que me recuerdan a ti.</p>
+      </header>
+      <div class="music-card reveal">
+        <div class="music-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="music-meta">
+          <span>Música de la carta</span>
+          <small>Volumen al 40 % · visualizador al ritmo</small>
+        </div>
+        <button class="glass-button music-play-button" id="letter-music-toggle" type="button" aria-pressed="false">Reproducir música</button>
+        <p class="music-play-status" id="letter-music-status" aria-live="polite"></p>
+        <p class="spotify-empty" id="spotify-empty" hidden></p>
+        <div class="spotify-playlist" id="spotify-playlist" aria-live="polite"></div>
+      </div>
+    </section>
+    </div>
+
+    <div class="page-panel" id="panel-mascota" data-panel="mascota" hidden>
+      <section class="chapter mascot-section section" id="mascot" data-section="Mascota">
+        <header class="chapter-header reveal">
+          <h2>Un ratito con Kuromi</h2>
+          <p class="section-intro">Arrástrala por el caminito de abajo, dale comida o cámbiale la ropa.</p>
+        </header>
+        <div class="pet-world reveal" id="pet-world">
+          <div class="pet-sky-glow" aria-hidden="true"></div>
+          <img class="pet-ramen" src="assets/pets/ramen-stand.png" alt="" aria-hidden="true">
+          <img class="pet-house" src="assets/pets/casita.png" alt="" aria-hidden="true">
+          <button class="pet-character" id="pet-character" type="button" aria-label="Kuromi, puedes moverme">
+            <img id="pet-character-image" src="assets/pets/mascota.png" alt="Kuromi">
+          </button>
+          <div class="pet-food-layer" id="pet-food-layer" aria-label="Comiditas para Kuromi"></div>
+          <div class="pet-speech" id="pet-speech" aria-live="polite">¡Hola!</div>
+        </div>
+        <div class="pet-dashboard reveal">
+          <section class="pet-glass-card pet-care-card">
+            <div class="pet-card-heading">
+              <div><p class="eyebrow">Comida de hoy</p><h3>Para Kuromi</h3></div>
+              <span class="pet-day-count" id="pet-day-count">0 / 3</span>
+            </div>
+            <div class="pet-meter"><span id="pet-meter-fill"></span></div>
+            <p class="pet-care-status" id="pet-care-status">Toca algo para darle de comer.</p>
+            <div class="pet-treats" id="pet-treats"></div>
+          </section>
+          <section class="pet-glass-card pet-style-card">
+            <p class="eyebrow">Su guardarropa</p>
+            <h3>Elige su estilo</h3>
+            <div class="pet-skins">
+              <button class="pet-skin active" type="button" data-skin="mascota" aria-label="Estilo Kuromi"><img src="assets/pets/mascota.png" alt=""><span>Kuromi</span></button>
+              <button class="pet-skin" type="button" data-skin="skinmascota1" aria-label="Estilo Hello Kitty"><img src="assets/pets/skinmascota1.png" alt=""><span>Kitty</span></button>
+              <button class="pet-skin" type="button" data-skin="skinmascota2" aria-label="Estilo Cinnamoroll"><img src="assets/pets/skinmascota2.png" alt=""><span>Cinna</span></button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <div class="page-panel" id="panel-comienzo" data-panel="comienzo" hidden>
+    <section class="chapter beginning-section section" id="beginning" data-section="Nuevo comienzo">
+      <header class="chapter-header reveal">
+        <h2>Poco a poco</h2>
+      </header>
+      <div class="light-network reveal" id="light-network" aria-label="Animación de luces que se unen">
+        <span class="network-line line-one"></span><span class="network-line line-two"></span><span class="network-line line-three"></span>
+        <span class="network-light n1"></span><span class="network-light n2"></span><span class="network-light n3"></span><span class="network-light n4"></span><span class="network-light n5"></span>
+      </div>
+      <p class="beginning-text reveal">No quiero borrar lo que pasó. Quiero aprender de ello y construir contigo recuerdos nuevos, esta vez desde la sinceridad.</p>
+      <div class="constellation-wrap reveal" id="constellation-wrap">
+        <canvas id="constellation-canvas" aria-label="Constelación interactiva"></canvas>
+        <p>Toca cada estrella.</p>
+      </div>
+    </section>
+
+    <section class="chapter heartbeat-section section" id="heartbeat" data-section="Un latido">
+      <header class="chapter-header reveal">
+        <p class="eyebrow">Un momento</p>
+        <h2>Un latido</h2>
+      </header>
+      <div class="heartbeat-experience reveal" id="heartbeat-experience">
+        <div class="heartbeat-rings" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <button class="hold-heart" id="hold-heart" type="button" aria-label="Mantén presionado el corazón">
+          <span class="hold-heart-core" aria-hidden="true"></span>
+        </button>
+        <div class="hold-progress" aria-hidden="true"><span id="hold-progress-bar"></span></div>
+        <p id="hold-caption">Mantén presionado</p>
+      </div>
+    </section>
+
+    <section class="chapter section" id="future" data-section="Próximos recuerdos">
+      <header class="chapter-header reveal">
+        <h2>Quizá, algún día</h2>
+      </header>
+      <div class="future-grid">
+        <article class="future-card reveal"><span class="future-icon">◌</span><h3>Nuevas conversaciones</h3></article>
+        <article class="future-card reveal"><span class="future-icon">◌</span><h3>Nuevas risas</h3></article>
+        <article class="future-card reveal"><span class="future-icon">◌</span><h3>Nuevas aventuras</h3></article>
+        <article class="future-card reveal"><span class="future-icon">◌</span><h3>Momentos sencillos</h3></article>
+        <article class="future-card future-wide reveal"><span class="future-icon">✦</span><h3>Recuerdos que todavía no existen</h3></article>
+      </div>
+      <button class="primary-button finish-button reveal" id="finish-letter" type="button">
+        <span>Terminar de leer</span>
+      </button>
+    </section>
+    </div>
+
+    <div class="page-panel" id="panel-final" data-panel="final" hidden>
+    <section class="final-screen section" id="final" data-section="Final">
+      <div class="final-glow" aria-hidden="true"></div>
+      <div class="crystal-heart final-heart reveal" aria-hidden="true"><span class="heart-core"></span></div>
+      <p class="eyebrow reveal">Feliz Navidad</p>
+      <h2 class="reveal">Gracias por seguir siendo parte de mi vida, mi niña</h2>
+      <p class="final-secondary reveal">No sé qué nos tenga preparado el futuro, pero me alegra poder compartir este presente contigo</p>
+      <p class="final-wish reveal">Feliz Navidad, mi niña. ❤️</p>
+      <section class="christmas-countdown reveal" id="christmas-countdown" aria-labelledby="christmas-title">
+        <p class="eyebrow">Una sorpresa para ti</p>
+        <h3 id="christmas-title">Nos vemos bajo las luces</h3>
+        <p class="christmas-countdown-date" id="christmas-countdown-date">24 de diciembre · 9:00 p. m. (hora de Honduras)</p>
+        <div class="countdown-clock" aria-live="off">
+          <div><strong id="firework-days">--</strong><span>días</span></div>
+          <div><strong id="firework-hours">--</strong><span>horas</span></div>
+          <div><strong id="firework-minutes">--</strong><span>min</span></div>
+          <div><strong id="firework-seconds">--</strong><span>seg</span></div>
+        </div>
+        <button class="glass-button firework-repeat" id="firework-repeat" type="button" hidden>Repetir fuegos (3)</button>
+      </section>
+      <div class="final-actions reveal">
+        <button class="glass-button" id="read-again" type="button">Volver a leer mi carta</button>
+        <button class="glass-button" id="back-to-start" type="button">Volver al inicio</button>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <audio id="letter-music" src="musica/fondo-carta.mp3" autoplay loop preload="auto"></audio>
+
+  <div class="fireworks-overlay" id="fireworks-overlay" aria-hidden="true">
+    <canvas id="fireworks-canvas"></canvas>
+    <div class="firework-letters" id="firework-letters" aria-hidden="true"></div>
+    <div class="fireworks-message" role="dialog" aria-modal="true" aria-labelledby="fireworks-message-title">
+      <p class="eyebrow">✨ Feliz Navidad ✨</p>
+      <h2 id="fireworks-message-title">Gracias por existir, mi niña</h2>
+      <p>y por darme tanto amor</p>
+      <button class="glass-button" id="fireworks-close" type="button">Guardar este momento</button>
+    </div>
+  </div>
+
+  <aside class="secret-toast" id="secret-toast" role="status" aria-live="polite">
+    <p id="secret-toast-text"></p>
+  </aside>
+
+  <div class="effects-control">
+    <button id="effects-toggle" type="button" aria-pressed="true" aria-label="Desactivar efectos" aria-disabled="true" data-gift-locked disabled>✦</button>
+  </div>
+
+  <script src="js/animations.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
